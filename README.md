@@ -36,14 +36,15 @@ Now I build what comes before and after that file: streams that don't lose event
 </details>
 
 <details>
-<summary><b>AgentScope</b> · AI Agent Observability 플랫폼 (4인 팀, 대시보드 담당)</summary>
+<summary><b>AgentScope</b> · AI Agent Observability 플랫폼 (BOAZ 4인 팀 · 역할4: 대시보드 · 알림 · 품질 평가)</summary>
 
 <br>
 
-- "HTTP 200인데 오답" — 기존 APM이 못 잡는 LLM Agent의 장애를 Trace와 메트릭으로 드러내는 관측 플랫폼
-- 단계별 지연(p95) · 재시도 · 토큰 · 누적 비용을 **PromQL로 집계해 Grafana 대시보드 구현**
-- 장애 주입 시나리오마다 서로 다른 패턴으로 보이도록 패널 설계
-- OTel → Prometheus 변환 후의 메트릭 이름 기준으로 팀 공통 스키마(span_schema)에 맞춰 쿼리 작성
+- "HTTP 200인데 오답" — 기존 APM이 못 잡는 LLM Agent의 실패를 Trace와 메트릭으로 드러내는 관측 플랫폼 (HotpotQA 질문 100개 + 도구 장애 주입 실험)
+- **Grafana 대시보드 14개 패널** — 요약 지표 7개 + 단계별 p95 지연, 처리량 · 오류율, 장애별 시간 분해 · 비교, 요청당 토큰, 누적 비용, Jaeger Trace 연결
+- 실행(run_id)마다 시리즈가 따로 쌓이는 구조라 `max_over_time`으로 실행별 최종값을 구한 뒤 장애별로 합산하도록 PromQL 설계 → 실행을 여러 번 돌려도 수치가 정확
+- **Slack 알림 3종 추가** — 도구 호출 p95 5초 초과(장애별) · 시간당 예상 비용 초과 · 반복 호출(요청당 도구 호출 3회 초과). 알림 문구에 확인할 대시보드 패널과 Jaeger 위치까지 안내
+- **`score()` 품질 평가** — 최종 답을 HotpotQA 정답과 비교해 EM/F1 산출, 근거 문단 검색 성공 여부 × 정답 여부로 실패 유형 5가지 분류, **"요청은 성공인데 틀린 답" 비율**을 별도 지표로 분리
 
 </details>
 
