@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 320" width="590" height="320" role="img" aria-label="Kafka Lab - Why do course-registration servers crash?">
+  <defs>
+  <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.2" fill="#3B4C6E" opacity="0.45"/>
+  </pattern>
+  <linearGradient id="role" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#22D3EE"/>
+    <stop offset="0.5" stop-color="#A78BFA"/>
+    <stop offset="1" stop-color="#F472B6"/>
+  </linearGradient>
+    <radialGradient id="cg" cx="1" cy="0" r="0.9">
+      <stop offset="0" stop-color="#FF6B6B" stop-opacity="0.22"/><stop offset="1" stop-color="#FF6B6B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="1" y="1" width="588" height="318" rx="16" fill="#0A0F1E" stroke="#22304F" stroke-width="1.5"/>
+  <rect x="1" y="1" width="588" height="318" rx="16" fill="url(#cg)"/>
+  <rect x="1" y="26" width="4" height="44" rx="2" fill="#FF6B6B"/>
+  <text x="32" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="800" fill="#E6EDF7">Kafka Lab</text>
+  <g transform="translate(197.20000000000002 38)">
+    <rect width="98" height="26" rx="13" fill="#FF6B6B" fill-opacity="0.15" stroke="#FF6B6B" stroke-opacity="0.6"/>
+    <text x="49" y="18" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" fill="#FF6B6B">Streaming</text>
+  </g>
+  <text x="32" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#8DA2BF">Why do course-registration servers crash?</text>
+  <rect x="32" y="112" width="92" height="140" rx="10" fill="#111A2E" stroke="#FF6B6B" stroke-opacity="0.8"/>
+  <text x="78" y="178" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" fill="#E6EDF7">producer</text>
+  <text x="78" y="196" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#8DA2BF">1000s req</text><rect x="140" y="124" width="290" height="32" rx="8" fill="#111A2E" stroke="#22304F"/>
+  <text x="150" y="145" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#8DA2BF">p0</text><rect y="132" width="22" height="16" rx="4" fill="#22D3EE" x="-30">
+    <animate attributeName="x" values="170;402" dur="3.0s" begin="-0.00s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="3.0s" begin="-0.00s" repeatCount="indefinite"/>
+  </rect><rect y="132" width="22" height="16" rx="4" fill="#22D3EE" x="-30">
+    <animate attributeName="x" values="170;402" dur="3.0s" begin="-1.00s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="3.0s" begin="-1.00s" repeatCount="indefinite"/>
+  </rect><rect y="132" width="22" height="16" rx="4" fill="#22D3EE" x="-30">
+    <animate attributeName="x" values="170;402" dur="3.0s" begin="-2.00s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="3.0s" begin="-2.00s" repeatCount="indefinite"/>
+  </rect><rect x="446" y="124" width="112" height="32" rx="8" fill="#111A2E" stroke="#22D3EE" stroke-opacity="0.8"/>
+  <text x="502" y="145" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" fill="#E6EDF7">consumer 1</text><rect x="140" y="168" width="290" height="32" rx="8" fill="#111A2E" stroke="#22304F"/>
+  <text x="150" y="189" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#8DA2BF">p1</text><rect y="176" width="22" height="16" rx="4" fill="#FACC15" x="-30">
+    <animate attributeName="x" values="170;402" dur="3.4s" begin="-0.30s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="3.4s" begin="-0.30s" repeatCount="indefinite"/>
+  </rect><rect y="176" width="22" height="16" rx="4" fill="#FACC15" x="-30">
+    <animate attributeName="x" values="170;402" dur="3.4s" begin="-1.43s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="3.4s" begin="-1.43s" repeatCount="indefinite"/>
+  </rect><rect y="176" width="22" height="16" rx="4" fill="#FACC15" x="-30">
+    <animate attributeName="x" values="170;402" dur="3.4s" begin="-2.57s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="3.4s" begin="-2.57s" repeatCount="indefinite"/>
+  </rect><rect x="446" y="168" width="112" height="32" rx="8" fill="#111A2E" stroke="#FACC15" stroke-opacity="0.8"/>
+  <text x="502" y="189" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" fill="#E6EDF7">consumer 2</text><rect x="140" y="212" width="290" height="32" rx="8" fill="#111A2E" stroke="#22304F"/>
+  <text x="150" y="233" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#8DA2BF">p2</text><rect y="220" width="22" height="16" rx="4" fill="#F472B6" x="-30">
+    <animate attributeName="x" values="170;402" dur="3.8s" begin="-0.60s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="3.8s" begin="-0.60s" repeatCount="indefinite"/>
+  </rect><rect y="220" width="22" height="16" rx="4" fill="#F472B6" x="-30">
+    <animate attributeName="x" values="170;402" dur="3.8s" begin="-1.87s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="3.8s" begin="-1.87s" repeatCount="indefinite"/>
+  </rect><rect y="220" width="22" height="16" rx="4" fill="#F472B6" x="-30">
+    <animate attributeName="x" values="170;402" dur="3.8s" begin="-3.13s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="3.8s" begin="-3.13s" repeatCount="indefinite"/>
+  </rect><rect x="446" y="212" width="112" height="32" rx="8" fill="#111A2E" stroke="#F472B6" stroke-opacity="0.8"/>
+  <text x="502" y="233" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" fill="#E6EDF7">consumer 3</text>
+  <text x="32" y="296" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" fill="#8DA2BF">pub-sub · offset replay · partition + key</text>
+</svg>
