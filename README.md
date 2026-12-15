@@ -20,7 +20,7 @@ Now I build what comes before and after that file: streams that don't lose event
 
 <a href="https://github.com/BoseongKim02/boaz-mlops"><img src="./assets/card-boaz-mlops.svg" width="100%" alt="boaz-mlops"></a>
 
-<img src="./assets/card-agentscope.svg" width="49%" alt="AgentScope"> <a href="https://github.com/BoseongKim02/BOAZ_Kafka_producer_consumer"><img src="./assets/card-kafka.svg" width="49%" alt="Kafka Lab"></a>
+<a href="https://github.com/BOAZ-Agent-Observability/Agent-Observability"><img src="./assets/card-agentscope.svg" width="49%" alt="AgentScope"></a> <a href="https://github.com/BoseongKim02/BOAZ_Kafka_producer_consumer"><img src="./assets/card-kafka.svg" width="49%" alt="Kafka Lab"></a>
 
 <details>
 <summary><b>boaz-mlops</b> · 사기 탐지 MLOps 파이프라인</summary>
