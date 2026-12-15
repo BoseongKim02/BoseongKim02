@@ -74,8 +74,7 @@ Now I build what comes before and after that file: streams that don't lose event
 | | | |
 |:--|:--|:--|
 | **동국대학교** | 정보통신공학과 · 데이터사이언스SW 연계전공 | 2022.03 ~ |
-| **BOAZ** | 빅데이터 연합동아리 · 데이터 엔지니어링 — MLOps 스터디, Airflow ETL, Kafka 세션 발표 | 2026.07 ~ 현재 |
-| **Blind 75** | 코딩테스트 스터디 (6인 · 10주 · Python) — PR 기반 풀이 리뷰 | |
+| **BOAZ** | 빅데이터 연합동아리 · 데이터 엔지니어링 — MLOps 스터디, Airflow ETL, Kafka 세션 발표 | 2026.07 ~ |
 
 <br>
 
