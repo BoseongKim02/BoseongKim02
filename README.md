@@ -1,112 +1,200 @@
 <div align="center">
 
-<img src="./assets/banner.svg" width="100%" alt="Kim Boseong · Data Engineer">
+<img src="./assets/banner.svg" width="100%" alt="boaz-mlops · Fraud detection MLOps pipeline">
 
 <br>
 
-[![](https://img.shields.io/badge/kbs020812@naver.com-0A0F1E?style=for-the-badge&logo=naver&logoColor=03C75A)](mailto:kbs020812@naver.com)
-[![](https://img.shields.io/badge/GitHub-BoseongKim02-0A0F1E?style=for-the-badge&logo=github&logoColor=white)](https://github.com/BoseongKim02)
+![](https://img.shields.io/badge/Python_3.13-3776AB?style=flat-square&logo=python&logoColor=white)
+![](https://img.shields.io/badge/LightGBM-8A2BE2?style=flat-square)
+![](https://img.shields.io/badge/MLflow-0194E2?style=flat-square&logo=mlflow&logoColor=white)
+![](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![](https://img.shields.io/badge/pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
+[![CI](https://github.com/BoseongKim02/boaz-mlops/actions/workflows/ci.yml/badge.svg)](https://github.com/BoseongKim02/boaz-mlops/actions/workflows/ci.yml)
 
 </div>
 
 <br>
 
-I started by analyzing CSV files someone handed me.
-Now I build what comes before and after that file: streams that don't lose events, models that are trained, registered, served and logged the same way every time, and dashboards that show when something quietly goes wrong.
+## 📌 Overview
+
+대출 계좌 개설 신청 중 **사기 신청을 탐지하는 모델**을, 노트북 한 번 돌리고 끝나는 실험이 아니라 **학습 → 등록 → 서빙 → 기록**이 같은 규칙으로 반복되는 파이프라인으로 만든 프로젝트입니다.
+
+- **데이터**: [Bank Account Fraud (BAF) Dataset](https://www.kaggle.com/datasets/sgpjesus/bank-account-fraud-dataset-neurips-2022) — NeurIPS 2022, Feedzai · `Base.csv`
+- **목표**: 정상 신청을 5%만 잘못 막는 선(FPR 5%)에서 사기를 최대한 많이 잡기
+- **맥락**: BOAZ 데이터 엔지니어링 멘토멘티 스터디 (베이스라인은 LightGBM 기본값, `random_state=42`로 스터디 공통 규약 통일)
 
 <br>
 
-## 🚀 Projects
+## 🏗️ Architecture
 
-<a href="https://github.com/BoseongKim02/boaz-mlops"><img src="./assets/card-boaz-mlops.svg" width="100%" alt="boaz-mlops"></a>
+```mermaid
+flowchart LR
+    A[(Base.csv)] --> B[preprocess.py<br/>결측 처리 · 범주형]
+    B --> C[(base.parquet)]
+    C --> D[train.py<br/>LightGBM]
+    D --> E[evaluate.py<br/>TPR@FPR5% · AUPRC]
+    D --> F[(MLflow Registry<br/>fraud-detector@champion)]
+    E -. threshold .-> F
+    F --> G[FastAPI<br/>POST /predict]
+    G --> H[(predictions.jsonl)]
 
-<img src="./assets/card-agentscope.svg" width="49%" alt="AgentScope"> <a href="https://github.com/BoseongKim02/BOAZ_Kafka_producer_consumer"><img src="./assets/card-kafka.svg" width="49%" alt="Kafka Lab"></a>
-
-<details>
-<summary><b>boaz-mlops</b> · 사기 탐지 MLOps 파이프라인</summary>
-
-<br>
-
-- 월 단위 시간 분할(0–5월 학습 / 6월 검증)로 미래 정보 누수 차단
-- 극단적 클래스 불균형 → Accuracy 대신 **TPR@FPR 5% · AUPRC**로 평가, 운영 임계값까지 MLflow에 기록
-- 학습 시 범주형 카테고리 순서를 아티팩트로 저장 → 서빙에서 동일하게 복원해 **train-serving skew 방지**
-- Model Registry alias로 서빙 모델 버전 관리, 모든 판정을 모델 버전·임계값과 함께 jsonl로 기록
-- Docker로 학습 재현, pytest 통합 테스트 + GitHub Actions CI
-
-</details>
-
-<details>
-<summary><b>AgentScope</b> · AI Agent Observability 플랫폼 (4인 팀, 대시보드 담당)</summary>
-
-<br>
-
-- "HTTP 200인데 오답" — 기존 APM이 못 잡는 LLM Agent의 장애를 Trace와 메트릭으로 드러내는 관측 플랫폼
-- 단계별 지연(p95) · 재시도 · 토큰 · 누적 비용을 **PromQL로 집계해 Grafana 대시보드 구현**
-- 장애 주입 시나리오마다 서로 다른 패턴으로 보이도록 패널 설계
-- OTel → Prometheus 변환 후의 메트릭 이름 기준으로 팀 공통 스키마(span_schema)에 맞춰 쿼리 작성
-
-</details>
-
-<details>
-<summary><b>Kafka Lab</b> · "수강신청은 왜 매번 터질까?" (BOAZ 12주차 세션, 실습 파트 전담)</summary>
+    style A fill:#111A2E,stroke:#94A3B8,color:#E6EDF7
+    style B fill:#111A2E,stroke:#22D3EE,color:#E6EDF7
+    style C fill:#111A2E,stroke:#94A3B8,color:#E6EDF7
+    style D fill:#111A2E,stroke:#A78BFA,color:#E6EDF7
+    style E fill:#111A2E,stroke:#FACC15,color:#E6EDF7
+    style F fill:#111A2E,stroke:#A78BFA,color:#E6EDF7
+    style G fill:#111A2E,stroke:#F472B6,color:#E6EDF7
+    style H fill:#111A2E,stroke:#4ADE80,color:#E6EDF7
+```
 
 <br>
 
-- **Pub-Sub** — 하나의 신청 이벤트를 정원 판정 · 로그 기록 컨슈머가 동시에 소비
-- **Offset Replay** — 컨슈머 장애 후 놓친 이벤트를 재생해 정원을 정확히 복구
-- **Partition + Key** — 컨슈머 3개로 수평 확장하면서 과목별 선착순 순서 보장
+## 💡 Design Decisions
 
-</details>
+> 무엇을 했는지보다 **왜 그렇게 했는지**를 기록했습니다.
+
+### 1. 랜덤 분할 대신 시간 분할
+| 구간 | month | 용도 |
+|:--|:--:|:--|
+| Train | 0 – 5 | 학습 |
+| Valid | 6 | 평가 · 임계값 결정 |
+| Test | 7 | **봉인** (최종 확인 전까지 사용 금지) |
+
+사기 수법은 시간에 따라 바뀝니다. 랜덤으로 섞으면 미래 데이터로 과거를 맞히는 셈이 되어 점수가 실제보다 좋게 나옵니다. 운영과 같은 조건, 즉 **과거로 학습하고 미래를 예측**하도록 나눴습니다.
+
+### 2. Accuracy 대신 TPR@FPR 5% · AUPRC
+사기 비율이 매우 낮아서, 전부 "정상"이라고 찍어도 Accuracy는 높게 나옵니다. 그래서 **정상 고객 오탐을 5%로 묶었을 때 사기를 몇 % 잡는가(TPR@FPR 5%)** 를 주 지표로, 불균형에 강한 AUPRC를 보조 지표로 썼습니다. 이때 정해진 **임계값도 MLflow metric으로 함께 기록**합니다.
+
+### 3. 임계값과 카테고리를 모델과 한 몸으로
+서빙 코드에는 임계값 상수가 없습니다. `champion` 모델을 만든 run에서 **임계값과 범주형 카테고리 순서(`categories.json`)를 같이 꺼내 씁니다.**
+
+- 모델만 바뀌고 임계값은 옛날 것을 쓰는 사고를 막습니다.
+- API 입력은 문자열인데 LightGBM은 학습 때의 카테고리 순서로 범주를 해석합니다. 순서를 아티팩트로 박제하고 서빙에서 그대로 복원해 **train-serving skew**를 막았습니다.
+
+### 4. Registry alias로 모델 교체
+서빙은 항상 `models:/fraud-detector@champion`을 읽습니다. 새 모델이 나오면 **alias만 옮기면 되고 서빙 코드는 그대로**입니다.
+
+### 5. 모든 판정에 영수증 남기기
+`/predict`가 판정할 때마다 `predictions.jsonl`에 한 줄씩 남깁니다 (아래 값은 형식 예시).
+
+```json
+{"application_id": "valid-794", "score": 0.031, "decision": "PASS",
+ "model_version": "fraud-detector:3", "threshold": 0.047, "scored_at": "2026-...Z"}
+```
+
+어떤 모델 버전과 어떤 임계값으로 판단했는지 남아 있어서, 이후 **드리프트 모니터링과 재학습의 근거 데이터**가 됩니다.
+
+### 6. 데이터 없이 도는 통합 테스트
+테스트는 실제 데이터 대신 **가짜 모델을 임시 레지스트리에 올리고**, `요청 → 판정 → 로그 1줄`까지 끝까지 흐르는지 확인합니다. 데이터가 없는 GitHub Actions에서도 매 push마다 돌아갑니다.
 
 <br>
 
-## 🛠️ Now Building
+## 🧹 Preprocessing
 
-**mlb-data-pipeline** · <sub>설계 중</sub> — MLB 경기 데이터를 매일 수집해 세이버메트릭스 지표를 산출하는 파이프라인
-
-`MLB Stats API` → `Airflow` → `PostgreSQL` → `dbt` → `Dashboard`
-
-<br>
-
-## 🎓 Education & Activities
-
-| | | |
+| 처리 | 대상 컬럼 | 이유 |
 |:--|:--|:--|
-| **동국대학교** | 정보통신공학과 · 데이터사이언스SW 연계전공 | 2022.03 ~ |
-| **BOAZ** | 빅데이터 연합동아리 · 데이터 엔지니어링 — MLOps 스터디, Airflow ETL, Kafka 세션 발표 | 2026.07 ~ 현재 |
-| **Blind 75** | 코딩테스트 스터디 (6인 · 10주 · Python) — PR 기반 풀이 리뷰 | |
+| `-1 → NaN` | `prev_address_months_count`, `bank_months_count`, `current_address_months_count`, `session_length_in_minutes`, `device_distinct_emails_8w` | 데이터셋에서 -1이 결측을 뜻함 |
+| `< 0 → NaN` | `intended_balcon_amount` | 음수 전체가 결측 |
+| 유지 | `credit_risk_score`, `velocity_6h` | 음수가 정상값 |
+| 삭제 | `device_fraud_count` | 값이 전부 0 → 정보 없음 |
+| `category` 변환 | `payment_type`, `employment_status`, `housing_status`, `source`, `device_os` | LightGBM 네이티브 범주형 처리 |
 
 <br>
 
-## 🧰 Stack
+## 🚀 Quick Start
 
-**Language** &nbsp;
-![](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![](https://img.shields.io/badge/SQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+**0. 데이터 준비** — Kaggle에서 받은 `Base.csv`를 `data/raw/Base.csv`에 둡니다.
 
-**Data** &nbsp;
-![](https://img.shields.io/badge/Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white)
-![](https://img.shields.io/badge/Airflow-017CEE?style=flat-square&logo=apacheairflow&logoColor=white)
-![](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white)
-![](https://img.shields.io/badge/AWS_S3-569A31?style=flat-square&logo=amazons3&logoColor=white)
+```bash
+pip install -r requirements.txt
+```
 
-**ML / Serving** &nbsp;
-![](https://img.shields.io/badge/LightGBM-8A2BE2?style=flat-square)
-![](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
-![](https://img.shields.io/badge/MLflow-0194E2?style=flat-square&logo=mlflow&logoColor=white)
-![](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+**1. 전처리 → 학습** (MLflow 기록 + `champion` alias 등록)
 
-**Observability** &nbsp;
-![](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white)
-![](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white)
-![](https://img.shields.io/badge/OpenTelemetry-425CC7?style=flat-square&logo=opentelemetry&logoColor=white)
+```bash
+python src/preprocess.py
+python src/train.py
+```
 
-**Infra / CI** &nbsp;
-![](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
-![](https://img.shields.io/badge/pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
+Docker로 학습을 재현할 수도 있습니다.
 
-**학습 중** &nbsp;
-![](https://img.shields.io/badge/dbt-FF694B?style=flat-square&logo=dbt&logoColor=white)
-![](https://img.shields.io/badge/Spark-E25A1C?style=flat-square&logo=apachespark&logoColor=white)
-![](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
+```bash
+docker build -t boaz-mlops .
+docker run --rm -v "$(pwd):/app" boaz-mlops
+```
+
+**2. 서빙**
+
+```bash
+uvicorn serving.app:app --port 8000
+```
+
+```bash
+curl localhost:8000/health
+# {"status":"ok","model_version":"fraud-detector:1","threshold":...}
+
+python scripts/send_sample.py   # 검증 구간(month 6)에서 3건 전송
+```
+
+**3. 실험 확인 · 테스트**
+
+```bash
+mlflow ui --backend-store-uri sqlite:///mlflow.db
+pytest tests/ -v
+```
+
+<br>
+
+## 🔌 API
+
+`POST /predict`
+
+```json
+// request
+{ "application_id": "app-001",
+  "features": { "income": 0.5, "credit_risk_score": 120, "device_os": "linux", "...": "..." } }
+
+// response
+{ "application_id": "app-001", "score": 0.031, "decision": "PASS", "model_version": "fraud-detector:1" }
+```
+
+- 학습 때와 같은 컬럼 순서로 재정렬하고, 빠진 컬럼은 결측으로 처리합니다.
+- `score ≥ threshold`이면 `ALERT`, 아니면 `PASS`입니다.
+
+<br>
+
+## 📁 Structure
+
+```
+boaz-mlops
+├── src/
+│   ├── preprocess.py       # 결측 처리 · 범주형 변환 · 시간 분할
+│   ├── train.py            # LightGBM 학습 · MLflow 기록 · champion 등록
+│   └── evaluate.py         # TPR@FPR 5% · AUPRC · 임계값
+├── serving/
+│   ├── app.py              # FastAPI /health · /predict
+│   ├── model_loader.py     # champion → 모델 · 임계값 · 카테고리 로드
+│   └── prediction_log.py   # 판정 1건 = jsonl 1줄
+├── scripts/send_sample.py  # 검증 구간 샘플 전송
+├── tests/                  # 가짜 모델 기반 통합 테스트
+├── Dockerfile
+└── .github/workflows/ci.yml
+```
+
+<br>
+
+## 🗺️ Roadmap
+
+- [x] 전처리 · 학습 · 평가 스크립트 분리, MLflow 기록
+- [x] Docker 학습 재현
+- [x] Model Registry + FastAPI 서빙 + GitHub Actions CI
+- [ ] 예측 로그 기반 드리프트 감지
+- [ ] 드리프트 발생 시 재학습 → champion 교체 루프
+
+<br>
+
+<div align="center">
+<sub>Made by <a href="https://github.com/BoseongKim02">BoseongKim02</a> · BOAZ Data Engineering</sub>
+</div>
